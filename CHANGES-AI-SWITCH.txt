@@ -1,0 +1,36 @@
+AI SWITCH - what changed and why
+================================
+
+Goal: the app no longer depends on Lovable's AI service. One setting in the .env file
+now chooses which AI is used (Hugging Face, a local model, any OpenAI-style service,
+or Anthropic). Old Lovable setups keep working.
+
+NEW FILES
+  src/lib/ai-config.server.ts        Reads the settings and decides which AI to use (no outside imports).
+  src/lib/ai-config.server.test.ts   Automated tests for the file above (run with: bun test).
+  scripts/check-ai.mjs               The test you run yourself:  node scripts/check-ai.mjs
+
+CHANGED FILES
+  src/lib/ai-gateway.server.ts       The one place that connects to the AI. Now follows the settings.
+                                     Search ("embeddings") is optional and switches off quietly if not set up.
+  src/lib/knowledge.server.ts        3 small guards so memory search switches off safely instead of crashing.
+  src/lib/omniflow.functions.ts      Reads AI_API_KEY (falls back to LOVABLE_API_KEY); friendly message
+                                     when memory search is not set up.
+  src/lib/nlp.server.ts              Renamed the provider function only.
+  src/lib/agents.server.ts           Renamed the provider function only.
+  src/lib/agents.functions.ts        Reads AI_API_KEY (falls back to LOVABLE_API_KEY).
+  src/lib/tasks.functions.ts         Same.
+  src/lib/docs.functions.ts          Same.
+  src/routes/api/public/agents/run.ts  Same.
+  .env.example                       New AI settings with explanations.
+  package.json                       Two helper commands added: "check:ai" and "dev:env". Nothing else changed.
+
+NOT CHANGED
+  The database, the login, the screens, and every migration file.
+
+HOW TO APPLY
+  1. Make a backup copy of your whole project folder first.
+  2. Copy these files into your project, keeping the same folder paths, and say Yes to replace.
+  3. Copy .env.example to .env and fill in AI_PROVIDER, AI_API_KEY and AI_MODEL.
+  4. Run:  npm run typecheck      (no output = good)
+  5. Run:  node scripts/check-ai.mjs   (look for [OK] lines)
