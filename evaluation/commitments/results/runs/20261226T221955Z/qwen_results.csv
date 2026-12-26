@@ -1,0 +1,21 @@
+case_id,input,status,execution_time,true_positives,false_positives,false_negatives,owner_matches,owner_mismatches,missing_owners,error
+G01,Sara: I'll send the Northwind report by Friday.,completed,2.5634249999966414,1,0,0,1,0,0,
+G02,Sara: I'll send the Northwind report by Friday. / Ahmed: Good. I'll review the contract in two days and get back to the client.,completed,3.0548015999993368,2,0,0,2,0,0,
+G03,Omar: I'll call the supplier tomorrow and confirm the delivery date.,completed,2.6619019999998272,1,0,0,1,0,0,
+G04,Priya: Leave the vendor comparison with me. / Devon: Thanks Priya.,completed,2.5951038999992306,0,1,1,0,0,0,
+G05,"Devon: How is the launch going? / Priya: Fine, the team is busy. Nothing new.",invalid_output,2.8112989000001107,0,0,0,0,0,0,Top-level commitments must be a list
+G06,"Devon: Can you send the invoice by Friday? / Omar: Sure, will do.",completed,2.627216699998826,1,0,0,1,0,0,
+G07,"Priya: If the client agrees, we could ship next month.",completed,2.2949320999978227,0,0,0,0,0,0,
+G08,Omar: I already sent the signed contract yesterday.,failed,92.0306677999979,0,0,0,0,0,0,TimeoutError: timed out
+G09,Sara: I'll get you the sales numbers in 3 days.,completed,3.6436276999993424,0,1,1,0,0,0,
+G10,Ahmed: I'll finalize the pitch deck by end of week.,completed,2.657016199998907,1,0,0,1,0,0,
+G11,Priya: I'll schedule the product demo next week.,completed,2.6500048999987484,1,0,0,1,0,0,
+G12,Devon: I'll have the budget ready by Dec 28.,completed,2.6788573999983782,1,0,0,1,0,0,
+G13,Omar: Finance will close the books by the end of the month.,completed,2.6997038000008615,0,1,1,0,1,0,
+G14,"Ahmed: Once the client approves, I'll deploy the update on Monday.",completed,2.586663000001863,1,0,0,1,0,0,
+G15,"Priya: We decided to go with vendor B because it is cheaper. / Omar: OK, I'll sign the contract Thursday.",completed,2.62592670000231,1,0,0,1,0,0,
+G16,Devon: What do you think about moving the meeting? / Sara: Let me think about it.,completed,2.3127980999997817,0,0,0,0,0,0,
+G17,Omar: I'll send the proposal soon.,completed,2.6015647000022,1,0,0,1,0,0,
+G18,Sara: I'll draft the proposal by Wednesday. / Ahmed: And I'll review it on Thursday.,completed,2.9672583999999915,1,1,1,1,0,0,
+G19,"Hi team, I will update the roadmap by next Tuesday. Regards, Omar",completed,2.605584100001579,1,0,0,1,0,0,
+G20,Priya: We'll all send our timesheets by Friday EOD.,completed,2.6013587999987067,1,0,0,1,0,0,

@@ -1,0 +1,544 @@
+{
+  "provider": "claude",
+  "prompt_version": "v1",
+  "execution_date": "2026-12-26T22:22:19.339420+00:00",
+  "cases": [
+    {
+      "case_id": "G01",
+      "input": "Sara: I'll send the Northwind report by Friday.",
+      "expected_commitments": [
+        {
+          "owner": "Sara",
+          "promise": "send the Northwind report",
+          "due_phrase": "by Friday"
+        }
+      ],
+      "predicted_commitments": [],
+      "status": "skipped",
+      "error": "",
+      "execution_time": 1.1500000255182385e-05,
+      "counts": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 0,
+        "owner_matches": 0,
+        "owner_mismatches": 0,
+        "missing_owners": 0
+      },
+      "provider_metadata": {
+        "skipped": "ANTHROPIC_API_KEY is not configured"
+      }
+    },
+    {
+      "case_id": "G02",
+      "input": "Sara: I'll send the Northwind report by Friday. / Ahmed: Good. I'll review the contract in two days and get back to the client.",
+      "expected_commitments": [
+        {
+          "owner": "Sara",
+          "promise": "send the Northwind report",
+          "due_phrase": "by Friday"
+        },
+        {
+          "owner": "Ahmed",
+          "promise": "review the contract and get back to the client",
+          "due_phrase": "in two days"
+        }
+      ],
+      "predicted_commitments": [],
+      "status": "skipped",
+      "error": "",
+      "execution_time": 8.400002116104588e-06,
+      "counts": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 0,
+        "owner_matches": 0,
+        "owner_mismatches": 0,
+        "missing_owners": 0
+      },
+      "provider_metadata": {
+        "skipped": "ANTHROPIC_API_KEY is not configured"
+      }
+    },
+    {
+      "case_id": "G03",
+      "input": "Omar: I'll call the supplier tomorrow and confirm the delivery date.",
+      "expected_commitments": [
+        {
+          "owner": "Omar",
+          "promise": "call the supplier and confirm the delivery date",
+          "due_phrase": "tomorrow"
+        }
+      ],
+      "predicted_commitments": [],
+      "status": "skipped",
+      "error": "",
+      "execution_time": 7.99999907030724e-06,
+      "counts": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 0,
+        "owner_matches": 0,
+        "owner_mismatches": 0,
+        "missing_owners": 0
+      },
+      "provider_metadata": {
+        "skipped": "ANTHROPIC_API_KEY is not configured"
+      }
+    },
+    {
+      "case_id": "G04",
+      "input": "Priya: Leave the vendor comparison with me. / Devon: Thanks Priya.",
+      "expected_commitments": [
+        {
+          "owner": "Priya",
+          "promise": "Leave the vendor comparison with me",
+          "due_phrase": ""
+        }
+      ],
+      "predicted_commitments": [],
+      "status": "skipped",
+      "error": "",
+      "execution_time": 7.399998139590025e-06,
+      "counts": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 0,
+        "owner_matches": 0,
+        "owner_mismatches": 0,
+        "missing_owners": 0
+      },
+      "provider_metadata": {
+        "skipped": "ANTHROPIC_API_KEY is not configured"
+      }
+    },
+    {
+      "case_id": "G05",
+      "input": "Devon: How is the launch going? / Priya: Fine, the team is busy. Nothing new.",
+      "expected_commitments": [],
+      "predicted_commitments": [],
+      "status": "skipped",
+      "error": "",
+      "execution_time": 5.900001269765198e-06,
+      "counts": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 0,
+        "owner_matches": 0,
+        "owner_mismatches": 0,
+        "missing_owners": 0
+      },
+      "provider_metadata": {
+        "skipped": "ANTHROPIC_API_KEY is not configured"
+      }
+    },
+    {
+      "case_id": "G06",
+      "input": "Devon: Can you send the invoice by Friday? / Omar: Sure, will do.",
+      "expected_commitments": [
+        {
+          "owner": "Omar",
+          "promise": "send the invoice",
+          "due_phrase": "by Friday"
+        }
+      ],
+      "predicted_commitments": [],
+      "status": "skipped",
+      "error": "",
+      "execution_time": 6.199999916134402e-06,
+      "counts": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 0,
+        "owner_matches": 0,
+        "owner_mismatches": 0,
+        "missing_owners": 0
+      },
+      "provider_metadata": {
+        "skipped": "ANTHROPIC_API_KEY is not configured"
+      }
+    },
+    {
+      "case_id": "G07",
+      "input": "Priya: If the client agrees, we could ship next month.",
+      "expected_commitments": [],
+      "predicted_commitments": [],
+      "status": "skipped",
+      "error": "",
+      "execution_time": 6.099999154685065e-06,
+      "counts": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 0,
+        "owner_matches": 0,
+        "owner_mismatches": 0,
+        "missing_owners": 0
+      },
+      "provider_metadata": {
+        "skipped": "ANTHROPIC_API_KEY is not configured"
+      }
+    },
+    {
+      "case_id": "G08",
+      "input": "Omar: I already sent the signed contract yesterday.",
+      "expected_commitments": [],
+      "predicted_commitments": [],
+      "status": "skipped",
+      "error": "",
+      "execution_time": 6.299997039604932e-06,
+      "counts": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 0,
+        "owner_matches": 0,
+        "owner_mismatches": 0,
+        "missing_owners": 0
+      },
+      "provider_metadata": {
+        "skipped": "ANTHROPIC_API_KEY is not configured"
+      }
+    },
+    {
+      "case_id": "G09",
+      "input": "Sara: I'll get you the sales numbers in 3 days.",
+      "expected_commitments": [
+        {
+          "owner": "Sara",
+          "promise": "get you the sales numbers",
+          "due_phrase": "in 3 days"
+        }
+      ],
+      "predicted_commitments": [],
+      "status": "skipped",
+      "error": "",
+      "execution_time": 7.500002539018169e-06,
+      "counts": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 0,
+        "owner_matches": 0,
+        "owner_mismatches": 0,
+        "missing_owners": 0
+      },
+      "provider_metadata": {
+        "skipped": "ANTHROPIC_API_KEY is not configured"
+      }
+    },
+    {
+      "case_id": "G10",
+      "input": "Ahmed: I'll finalize the pitch deck by end of week.",
+      "expected_commitments": [
+        {
+          "owner": "Ahmed",
+          "promise": "finalize the pitch deck",
+          "due_phrase": "by end of week"
+        }
+      ],
+      "predicted_commitments": [],
+      "status": "skipped",
+      "error": "",
+      "execution_time": 6.299997039604932e-06,
+      "counts": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 0,
+        "owner_matches": 0,
+        "owner_mismatches": 0,
+        "missing_owners": 0
+      },
+      "provider_metadata": {
+        "skipped": "ANTHROPIC_API_KEY is not configured"
+      }
+    },
+    {
+      "case_id": "G11",
+      "input": "Priya: I'll schedule the product demo next week.",
+      "expected_commitments": [
+        {
+          "owner": "Priya",
+          "promise": "schedule the product demo",
+          "due_phrase": "next week"
+        }
+      ],
+      "predicted_commitments": [],
+      "status": "skipped",
+      "error": "",
+      "execution_time": 5.999998393235728e-06,
+      "counts": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 0,
+        "owner_matches": 0,
+        "owner_mismatches": 0,
+        "missing_owners": 0
+      },
+      "provider_metadata": {
+        "skipped": "ANTHROPIC_API_KEY is not configured"
+      }
+    },
+    {
+      "case_id": "G12",
+      "input": "Devon: I'll have the budget ready by Dec 28.",
+      "expected_commitments": [
+        {
+          "owner": "Devon",
+          "promise": "have the budget ready",
+          "due_phrase": "by Dec 28"
+        }
+      ],
+      "predicted_commitments": [],
+      "status": "skipped",
+      "error": "",
+      "execution_time": 7.599999662488699e-06,
+      "counts": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 0,
+        "owner_matches": 0,
+        "owner_mismatches": 0,
+        "missing_owners": 0
+      },
+      "provider_metadata": {
+        "skipped": "ANTHROPIC_API_KEY is not configured"
+      }
+    },
+    {
+      "case_id": "G13",
+      "input": "Omar: Finance will close the books by the end of the month.",
+      "expected_commitments": [
+        {
+          "owner": "Finance",
+          "promise": "close the books",
+          "due_phrase": "by the end of the month"
+        }
+      ],
+      "predicted_commitments": [],
+      "status": "skipped",
+      "error": "",
+      "execution_time": 6.199999916134402e-06,
+      "counts": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 0,
+        "owner_matches": 0,
+        "owner_mismatches": 0,
+        "missing_owners": 0
+      },
+      "provider_metadata": {
+        "skipped": "ANTHROPIC_API_KEY is not configured"
+      }
+    },
+    {
+      "case_id": "G14",
+      "input": "Ahmed: Once the client approves, I'll deploy the update on Monday.",
+      "expected_commitments": [
+        {
+          "owner": "Ahmed",
+          "promise": "Once the client approves, I'll deploy the update",
+          "due_phrase": "on Monday"
+        }
+      ],
+      "predicted_commitments": [],
+      "status": "skipped",
+      "error": "",
+      "execution_time": 6.199999916134402e-06,
+      "counts": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 0,
+        "owner_matches": 0,
+        "owner_mismatches": 0,
+        "missing_owners": 0
+      },
+      "provider_metadata": {
+        "skipped": "ANTHROPIC_API_KEY is not configured"
+      }
+    },
+    {
+      "case_id": "G15",
+      "input": "Priya: We decided to go with vendor B because it is cheaper. / Omar: OK, I'll sign the contract Thursday.",
+      "expected_commitments": [
+        {
+          "owner": "Omar",
+          "promise": "sign the contract",
+          "due_phrase": "Thursday"
+        }
+      ],
+      "predicted_commitments": [],
+      "status": "skipped",
+      "error": "",
+      "execution_time": 7.700000423938036e-06,
+      "counts": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 0,
+        "owner_matches": 0,
+        "owner_mismatches": 0,
+        "missing_owners": 0
+      },
+      "provider_metadata": {
+        "skipped": "ANTHROPIC_API_KEY is not configured"
+      }
+    },
+    {
+      "case_id": "G16",
+      "input": "Devon: What do you think about moving the meeting? / Sara: Let me think about it.",
+      "expected_commitments": [],
+      "predicted_commitments": [],
+      "status": "skipped",
+      "error": "",
+      "execution_time": 1.8200000340584666e-05,
+      "counts": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 0,
+        "owner_matches": 0,
+        "owner_mismatches": 0,
+        "missing_owners": 0
+      },
+      "provider_metadata": {
+        "skipped": "ANTHROPIC_API_KEY is not configured"
+      }
+    },
+    {
+      "case_id": "G17",
+      "input": "Omar: I'll send the proposal soon.",
+      "expected_commitments": [
+        {
+          "owner": "Omar",
+          "promise": "send the proposal",
+          "due_phrase": "soon"
+        }
+      ],
+      "predicted_commitments": [],
+      "status": "skipped",
+      "error": "",
+      "execution_time": 5.900001269765198e-06,
+      "counts": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 0,
+        "owner_matches": 0,
+        "owner_mismatches": 0,
+        "missing_owners": 0
+      },
+      "provider_metadata": {
+        "skipped": "ANTHROPIC_API_KEY is not configured"
+      }
+    },
+    {
+      "case_id": "G18",
+      "input": "Sara: I'll draft the proposal by Wednesday. / Ahmed: And I'll review it on Thursday.",
+      "expected_commitments": [
+        {
+          "owner": "Sara",
+          "promise": "draft the proposal",
+          "due_phrase": "by Wednesday"
+        },
+        {
+          "owner": "Ahmed",
+          "promise": "And I'll review it",
+          "due_phrase": "on Thursday"
+        }
+      ],
+      "predicted_commitments": [],
+      "status": "skipped",
+      "error": "",
+      "execution_time": 5.900001269765198e-06,
+      "counts": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 0,
+        "owner_matches": 0,
+        "owner_mismatches": 0,
+        "missing_owners": 0
+      },
+      "provider_metadata": {
+        "skipped": "ANTHROPIC_API_KEY is not configured"
+      }
+    },
+    {
+      "case_id": "G19",
+      "input": "Hi team, I will update the roadmap by next Tuesday. Regards, Omar",
+      "expected_commitments": [
+        {
+          "owner": "Omar",
+          "promise": "update the roadmap",
+          "due_phrase": "by next Tuesday"
+        }
+      ],
+      "predicted_commitments": [],
+      "status": "skipped",
+      "error": "",
+      "execution_time": 5.699999746866524e-06,
+      "counts": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 0,
+        "owner_matches": 0,
+        "owner_mismatches": 0,
+        "missing_owners": 0
+      },
+      "provider_metadata": {
+        "skipped": "ANTHROPIC_API_KEY is not configured"
+      }
+    },
+    {
+      "case_id": "G20",
+      "input": "Priya: We'll all send our timesheets by Friday EOD.",
+      "expected_commitments": [
+        {
+          "owner": "Team",
+          "promise": "all send our timesheets",
+          "due_phrase": "by Friday EOD"
+        }
+      ],
+      "predicted_commitments": [],
+      "status": "skipped",
+      "error": "",
+      "execution_time": 6.100002792663872e-06,
+      "counts": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 0,
+        "owner_matches": 0,
+        "owner_mismatches": 0,
+        "missing_owners": 0
+      },
+      "provider_metadata": {
+        "skipped": "ANTHROPIC_API_KEY is not configured"
+      }
+    }
+  ],
+  "aggregate": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "owner_accuracy": 0.0,
+    "average_response_time": 0.0,
+    "median_response_time": 0.0,
+    "failed_requests": 0,
+    "invalid_outputs": 0,
+    "skipped": 20
+  }
+}

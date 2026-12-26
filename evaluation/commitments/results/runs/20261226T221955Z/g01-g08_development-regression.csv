@@ -1,0 +1,4 @@
+provider,cases_completed,precision,recall,f1,owner_accuracy,average_response_time,median_response_time
+qwen,6,0.8333333333333334,0.8333333333333334,0.8333333333333334,1.0,2.6328968833319473,2.611160299999028
+claude,0,0.0,0.0,0.0,0.0,0.0,0.0
+gemini,0,0.0,0.0,0.0,0.0,0.0,0.0

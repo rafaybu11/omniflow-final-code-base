@@ -1,0 +1,140 @@
+{
+  "provider": "qwen",
+  "prompt_version": "v1",
+  "execution_date": "2026-12-26T22:15:14.909428+00:00",
+  "cases": [
+    {
+      "case_id": "G01",
+      "input": "Sara: I'll send the Northwind report by Friday.",
+      "expected_commitments": [
+        {
+          "owner": "Sara",
+          "promise": "I'll send the Northwind report by Friday",
+          "due_phrase": "by Friday"
+        }
+      ],
+      "predicted_commitments": [
+        {
+          "owner": "Sara",
+          "promise": "send the Northwind report",
+          "due_phrase": "by Friday"
+        }
+      ],
+      "status": "completed",
+      "error": "",
+      "execution_time": 2.6254890999989584,
+      "counts": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 1,
+        "owner_matches": 1,
+        "owner_mismatches": 0,
+        "missing_owners": 0,
+        "matches": [
+          {
+            "expected": {
+              "owner": "Sara",
+              "promise": "I'll send the Northwind report by Friday",
+              "due_phrase": "by Friday"
+            },
+            "predicted": {
+              "owner": "Sara",
+              "promise": "send the Northwind report",
+              "due_phrase": "by Friday"
+            },
+            "promise_match": true,
+            "owner_match": true
+          }
+        ]
+      },
+      "provider_metadata": {
+        "model": "qwen3:4b-instruct",
+        "provider": "qwen",
+        "prompt_tokens": 218,
+        "completion_tokens": 25
+      }
+    },
+    {
+      "case_id": "G02",
+      "input": "Sara: I'll send the Northwind report by Friday. / Ahmed: Good. I'll review the contract in two days and get back to the client.",
+      "expected_commitments": [
+        {
+          "owner": "Sara",
+          "promise": "I'll send the Northwind report by Friday",
+          "due_phrase": "by Friday"
+        },
+        {
+          "owner": "Ahmed",
+          "promise": "Good. I'll review the contract in two days and get back to the client",
+          "due_phrase": "in two days"
+        }
+      ],
+      "predicted_commitments": [
+        {
+          "owner": "Sara",
+          "promise": "send Northwind report",
+          "due_phrase": "by Friday"
+        },
+        {
+          "owner": "Ahmed",
+          "promise": "review contract and get back to client",
+          "due_phrase": "in two days"
+        }
+      ],
+      "status": "completed",
+      "error": "",
+      "execution_time": 3.1256579000000784,
+      "counts": {
+        "true_positives": 1,
+        "false_positives": 1,
+        "false_negatives": 1,
+        "promise_matches": 1,
+        "owner_matches": 1,
+        "owner_mismatches": 0,
+        "missing_owners": 0,
+        "matches": [
+          {
+            "expected": {
+              "owner": "Sara",
+              "promise": "I'll send the Northwind report by Friday",
+              "due_phrase": "by Friday"
+            },
+            "predicted": {
+              "owner": "Sara",
+              "promise": "send Northwind report",
+              "due_phrase": "by Friday"
+            },
+            "promise_match": true,
+            "owner_match": true
+          },
+          {
+            "expected": {
+              "owner": "Ahmed",
+              "promise": "Good. I'll review the contract in two days and get back to the client",
+              "due_phrase": "in two days"
+            },
+            "predicted": null,
+            "promise_match": false,
+            "owner_match": false
+          }
+        ]
+      },
+      "provider_metadata": {
+        "model": "qwen3:4b-instruct",
+        "provider": "qwen",
+        "prompt_tokens": 238,
+        "completion_tokens": 46
+      }
+    }
+  ],
+  "aggregate": {
+    "precision": 0.6666666666666666,
+    "recall": 0.6666666666666666,
+    "f1": 0.6666666666666666,
+    "owner_accuracy": 1.0,
+    "average_response_time": 2.8755734999995184,
+    "median_response_time": 2.8755734999995184,
+    "failed_requests": 0
+  }
+}

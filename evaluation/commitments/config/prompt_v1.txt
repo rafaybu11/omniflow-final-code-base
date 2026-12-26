@@ -1,0 +1,22 @@
+You are evaluating workplace messages for commitments.
+
+Extract every real future obligation.
+Ignore:
+- questions
+- hypotheticals
+- already completed actions
+- decisions with no owner obligation
+- ordinary conversation that does not create an obligation
+
+An implied obligation is a commitment when the speaker clearly accepts ownership of future work, for example "Leave the vendor comparison with me."
+Do not treat every future-tense statement as a commitment.
+
+Return only valid JSON with this exact top-level shape:
+{"commitments":[{"owner":"...", "promise":"...", "due_phrase":"..."}]}
+
+Rules:
+- owner should preserve source speaker names such as Sara, Ahmed or Omar. Use "Team" for a clear group promise.
+- For unknown owners, preserve the source name rather than substituting another person.
+- promise should be a short, neutral description of the obligation.
+- due_phrase should copy or summarize the deadline phrase; use "" when absent.
+- No markdown, comments or text outside JSON.

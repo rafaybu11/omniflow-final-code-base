@@ -1,0 +1,11 @@
+metric,qwen,claude,gemini
+cases_completed,18,0,0
+precision,0.7777777777777778,0.0,0.0
+recall,0.7777777777777778,0.0,0.0
+f1,0.7777777777777778,0.0,0.0
+owner_accuracy,0.9333333333333333,0.0,0.0
+average_response_time,2.69043028333302,0.0,0.0
+median_response_time,2.626571700000568,0.0,0.0
+failed_requests,1,0,0
+invalid_outputs,1,0,0
+skipped,0,20,20
