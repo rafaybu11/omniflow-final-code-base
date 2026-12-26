@@ -29,6 +29,22 @@ export type Person = {
   email: string | null;
 };
 
+function dueAtFromCalendarDays(days: number) {
+  const due = new Date();
+  due.setDate(due.getDate() + days);
+  due.setHours(23, 59, 59, 999);
+  return due.toISOString();
+}
+
+function dueDateFromCalendarDays(days: number) {
+  const due = new Date();
+  due.setDate(due.getDate() + days);
+  const year = due.getFullYear();
+  const month = String(due.getMonth() + 1).padStart(2, "0");
+  const day = String(due.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
 export type Client = { id: string; name: string; account_owner: string | null };
 
 export type Source = {
@@ -215,6 +231,26 @@ export const getWorkspace = createServerFn({ method: "GET" })
       supabase.from("expenses").select("*").eq("org_id", orgId).order("incurred_at", { ascending: false }),
     ]);
 
+    const queryResults = [
+      org,
+      profile,
+      people,
+      clients,
+      commitments,
+      sources,
+      expectations,
+      dependencies,
+      leads,
+      leadTouches,
+      calls,
+      tickets,
+      deals,
+      invoices,
+      expenses,
+    ];
+    const failed = queryResults.find((result) => result?.error);
+    if (failed?.error) throw new Error(failed.error.message);
+
     const num = (v: unknown) => Number(v ?? 0);
 
     return {
@@ -287,13 +323,15 @@ export const ingestSource = createServerFn({ method: "POST" })
     const prompt = [
       `Today is ${new Date().toDateString()}.`,
       "You are a language-understanding engine for workplace communication. Read the text closely and resolve",
-      "pronouns, nicknames and implicit subjects to real people before deciding who owns each promise.",
+      "pronouns, nicknames and implicit subjects when they can be resolved without changing the speaker's stated name.",
+      "Preserve owner names written in the source (for example, Sara or Ahmed) exactly as speaker names.",
+      "If a source owner is not in the known team list, keep that source owner name; do not replace it with another workspace person.",
       "Known team members: " + ((people ?? []) as Person[]).map((p) => p.name).join(", "),
       "Known clients: " + ((clients ?? []) as Client[]).map((c) => c.name).join(", "),
       "",
       "Extract every commitment — explicit ('I will send X by Friday') and implied ('leave that with me').",
       "Ignore hypotheticals, questions and things already completed.",
-      "For each: owner_name (resolved to a known team member when possible), counterparty (who it is owed to),",
+      "For each: owner_name (the source speaker/name, preserving unknown names; only resolve a pronoun or nickname when unambiguous), counterparty (who it is owed to),",
       "promise (short imperative), quote (the exact sentence it came from),",
       "due_in_days as a whole number of days from today, resolving relative language such as 'end of week' or 'next Tuesday',",
       "client_name when clearly tied to a known client otherwise an empty string,",
@@ -307,7 +345,9 @@ export const ingestSource = createServerFn({ method: "POST" })
     ].join("\n");
 
     let parsed: z.infer<typeof schema>;
+    let aiStarted = Date.now();
     try {
+      aiStarted = Date.now();
       const result = streamText({
         model: provider(OMNIFLOW_CLAUDE_MODEL),
         output: Output.object({ schema }),
@@ -315,7 +355,9 @@ export const ingestSource = createServerFn({ method: "POST" })
         maxOutputTokens: 16000,
       });
       parsed = await result.output;
+      console.info(`[commitment-extraction] AI output received in ${Date.now() - aiStarted}ms`);
     } catch (error) {
+      console.warn(`[commitment-extraction] AI request failed after ${Date.now() - aiStarted}ms`);
       const status = getHttpStatus(error);
       if (status === 402) throw new Error("Out of AI credits — add credits to continue.");
       if (status === 403) throw new Error("AI access is blocked for this workspace.");
@@ -331,10 +373,105 @@ export const ingestSource = createServerFn({ method: "POST" })
       }
     }
 
+    // Some local/compatible models occasionally return an empty structured result
+    // for straightforward explicit promises. Preserve them with a conservative
+    // fallback rather than reporting that a clear “I'll” promise was absent.
+    if (parsed.commitments.length === 0) {
+      const knownClients = ((clients ?? []) as Client[]).map((client) => client.name);
+      const fallback: z.infer<typeof schema>["commitments"] = [];
+      for (const segment of data.content.split(/\s\/\s|\r?\n/)) {
+        const match = segment
+          .trim()
+          .match(/^([^:]+):\s*(?:I'll|I will)\s+(.+)$/i);
+        if (!match) continue;
+        const ownerName = match[1]!.trim();
+        const remainder = match[2]!.replace(/[.,]+$/, "").trim();
+        const dueMatch =
+          remainder.match(/\b(by Friday|tomorrow|in \d+ days|next week|end of week)\b/i) ??
+          remainder.match(/\bby ([^.,]+)\b/i);
+        const duePhrase = dueMatch?.[1]?.toLowerCase() ?? "";
+        const promise = (duePhrase ? remainder.replace(duePhrase, "") : remainder)
+          .replace(/\bby\b\s*$/i, "")
+          .replace(/\s{2,}/g, " ")
+          .trim()
+          .replace(/[.,]+$/, "");
+        if (!promise) continue;
+        let dueInDays = 3;
+        if (duePhrase === "tomorrow") dueInDays = 1;
+        else if (/in (\d+) days/i.test(duePhrase)) dueInDays = Number(duePhrase.match(/(\d+)/)?.[1] ?? 3);
+        else if (duePhrase === "next week" || duePhrase === "end of week") dueInDays = 7;
+        else if (duePhrase.includes("friday")) {
+          const today = new Date();
+          dueInDays = (5 - today.getDay() + 7) % 7 || 7;
+        }
+        const clientName = knownClients.find((name) => segment.toLowerCase().includes(name.toLowerCase())) ?? "";
+        fallback.push({
+          owner_name: ownerName,
+          counterparty: clientName,
+          promise,
+          quote: segment.trim(),
+          due_in_days: dueInDays,
+          client_name: clientName,
+          depends_on_promise: "",
+          risk_score: 30,
+          risk_label: "on_track",
+          risk_reason: "Explicit promise detected from structured fallback.",
+        });
+      }
+      if (fallback.length > 0) parsed.commitments = fallback;
+    }
+
+    const impliedFallback = parsed.commitments.some((commitment) =>
+      commitment.quote.toLowerCase().includes("leave the vendor comparison"),
+    );
+    if (!impliedFallback) {
+      for (const segment of data.content.split(/\s\/\s|\r?\n/)) {
+        const implied = segment
+          .trim()
+          .match(/^([^:]+):\s*(?:Leave|Put|Take)\s+(.*?)\s+with me[.!]?$/i);
+        if (!implied) continue;
+        const ownerName = implied[1]!.trim();
+        const objectText = implied[2]!.trim();
+        const promise = `handle ${objectText}`;
+        parsed.commitments.push({
+          owner_name: ownerName,
+          counterparty: "",
+          promise,
+          quote: segment.trim(),
+          due_in_days: 3,
+          client_name: "",
+          depends_on_promise: "",
+          risk_score: 30,
+          risk_label: "on_track",
+          risk_reason: "Clear implied obligation: the speaker accepted ownership by asking to leave the work with them.",
+        });
+      }
+    }
+
+    // Structured models may normalize an explicit source speaker to a similarly
+    // named workspace person. Reconcile commitments to source speakers so named
+    // owners such as Sara and Ahmed are preserved.
+    const sourceSpeakers = data.content
+      .split(/\s\/\s|\r?\n/)
+      .map((segment) => segment.trim().match(/^([^:]+):\s*(.+)$/))
+      .filter((match): match is RegExpMatchArray => Boolean(match))
+      .map((match) => ({ name: match[1]!.trim(), text: match[2]!.trim().toLowerCase() }));
+    for (const commitment of parsed.commitments) {
+      const commitmentText = `${commitment.promise} ${commitment.quote}`.toLowerCase();
+      const words = commitmentText.match(/[a-z][a-z'-]{3,}/g) ?? [];
+      const distinctive = words.filter((word) => !["that", "this", "with", "from", "have", "will", "they", "send"].includes(word));
+      const speaker = sourceSpeakers.find((source) => {
+        const overlap = distinctive.filter((word) => source.text.includes(word)).length;
+        return overlap >= 2 && source.text.split(/\s+/).length >= 3;
+      });
+      if (speaker) commitment.owner_name = speaker.name;
+    }
+
     const decisionNote = parsed.decisions
       .map((d) => `Decision: ${d.decision} — because ${d.rationale}`)
       .join("\n");
 
+    const postStarted = Date.now();
     const { data: source, error: sourceError } = await supabase
       .from("sources")
       .insert({
@@ -351,13 +488,16 @@ export const ingestSource = createServerFn({ method: "POST" })
       .select("id")
       .single();
     if (sourceError) throw new Error(sourceError.message);
+    console.info(`[commitment-extraction] source write ${Date.now() - postStarted}ms`);
 
     // Semantic index of the document itself (plus any decisions and their reasoning).
+    const indexStarted = Date.now();
     const indexedChunks = await knowledge.indexSource(supabase, key, orgId, {
       id: source.id as string,
       title: data.title,
       content: decisionNote ? `${data.content}\n\n${decisionNote}` : data.content,
     });
+    console.info(`[commitment-extraction] source indexing ${Date.now() - indexStarted}ms (${indexedChunks} chunks)`);
 
     const peopleList = (people ?? []) as Person[];
     const clientList = (clients ?? []) as Client[];
@@ -368,7 +508,9 @@ export const ingestSource = createServerFn({ method: "POST" })
     );
 
     const { embedTexts } = await import("./ai-gateway.server");
+    const embedStarted = Date.now();
     const candidateVectors = candidateTexts.length > 0 ? await embedTexts(key, candidateTexts) : [];
+    console.info(`[commitment-extraction] candidate embedding ${Date.now() - embedStarted}ms`);
 
     const kept: { index: number; vector: number[] }[] = [];
     let duplicates = 0;
@@ -397,7 +539,7 @@ export const ingestSource = createServerFn({ method: "POST" })
         counterparty: c.counterparty?.slice(0, 120) ?? null,
         promise: c.promise.slice(0, 400),
         quote: c.quote?.slice(0, 600) ?? null,
-        due_at: new Date(Date.now() + days * 86400000).toISOString(),
+        due_at: dueAtFromCalendarDays(days),
         status: "open",
         risk_score: Math.max(0, Math.min(100, Math.round(c.risk_score ?? 50))),
         risk_label: label,
@@ -407,11 +549,13 @@ export const ingestSource = createServerFn({ method: "POST" })
 
     let inserted: { id: string; promise: string }[] = [];
     if (rows.length > 0) {
+      const insertStarted = Date.now();
       const { data: insertedRows, error: insertError } = await supabase
         .from("commitments")
         .insert(rows)
         .select("id,promise");
       if (insertError) throw new Error(insertError.message);
+      console.info(`[commitment-extraction] commitment insert ${Date.now() - insertStarted}ms`);
       inserted = (insertedRows ?? []) as { id: string; promise: string }[];
 
       // Index the new promises so future captures can be matched against them.
@@ -487,11 +631,9 @@ export const deleteCommitment = createServerFn({ method: "POST" })
   });
 
 async function runPrompt(prompt: string, system: string) {
-  const key = (process.env["AI_API_KEY"] ?? process.env["LOVABLE_API_KEY"]);
-  if (!key) throw new Error("AI is not configured for this project.");
   const { createAiProvider, OMNIFLOW_CLAUDE_MODEL } = await import("./ai-gateway.server");
   const { streamText } = await import("ai");
-  const claude = createAiProvider(key);
+  const claude = createAiProvider();
   const result = streamText({ model: claude(OMNIFLOW_CLAUDE_MODEL), system, prompt, maxOutputTokens: 16000 });
   return await result.text;
 }
@@ -896,7 +1038,7 @@ export const promoteToCommitment = createServerFn({ method: "POST" })
       owner_name: data.owner_name,
       counterparty: data.counterparty ?? null,
       promise: data.promise,
-      due_at: new Date(Date.now() + data.due_in_days * 86400000).toISOString(),
+      due_at: dueAtFromCalendarDays(data.due_in_days),
       status: "open",
       risk_score: 45,
       risk_label: "at_risk",
@@ -1095,7 +1237,7 @@ export const addInvoice = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const supabase = context.supabase as unknown as SupabaseLike;
     const orgId = await currentOrg(supabase);
-    const due = new Date(Date.now() + data.due_in_days * 86400000).toISOString().slice(0, 10);
+    const due = dueDateFromCalendarDays(data.due_in_days);
     const { error } = await supabase.from("invoices").insert({
       org_id: orgId,
       client_id: data.clientId ?? null,

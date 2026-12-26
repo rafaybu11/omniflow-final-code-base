@@ -161,12 +161,23 @@ export function riskTone(score: number | null | undefined) {
   return { label: "on track", className: "text-success", bg: "bg-success/15 text-success" };
 }
 
+export function dueCalendarDistance(due: string | null) {
+  if (!due) return null;
+  const dueDate = new Date(due);
+  if (Number.isNaN(dueDate.getTime())) return null;
+
+  const today = new Date();
+  const dueDay = Date.UTC(dueDate.getFullYear(), dueDate.getMonth(), dueDate.getDate());
+  const todayDay = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+  return Math.round((dueDay - todayDay) / 86400000);
+}
+
 export function dueLabel(due: string | null) {
   if (!due) return "unscheduled";
-  const diff = new Date(due).getTime() - Date.now();
-  const days = Math.round(diff / 86400000);
+  const days = dueCalendarDistance(due);
+  if (days === null) return "unscheduled";
   if (days < -1) return `${Math.abs(days)}d overdue`;
-  if (days === -1 || (days === 0 && diff < 0)) return "overdue";
+  if (days === -1) return "1d overdue";
   if (days === 0) return "due today";
   if (days === 1) return "due tomorrow";
   return `in ${days}d`;

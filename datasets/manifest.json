@@ -1,0 +1,54 @@
+{
+  "_note": "Single list of every public dataset this project may use. Licenses are copied from each dataset page and must be re-checked before the report is written. fetch=true means scripts/fetch_datasets.py downloads a small sample.",
+  "datasets": [
+    {
+      "key": "banking77",
+      "hf_id": "PolyAI/banking77",
+      "split": "test",
+      "rows": 100,
+      "fetch": true,
+      "license": "cc-by-4.0",
+      "license_note": "Creative Commons Attribution 4.0. Free to use, including commercially, but you must give credit.",
+      "feature": "Support: realistic customer messages (77 labelled intents) to feed the Support module and to test intent detection if we add it",
+      "status": "fetched 2026-12-23 (100 rows), not yet used in a test"
+    },
+    {
+      "key": "bitext_support",
+      "hf_id": "bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+      "split": "train",
+      "rows": 100,
+      "fetch": true,
+      "license": "cdla-sharing-1.0",
+      "license_note": "CDLA-Sharing 1.0. Use is allowed, with conditions if you share the data itself. The data is synthetic (generated), not real chats.",
+      "feature": "Support: customer questions with reference answers, to compare against the replies the Support module drafts",
+      "status": "fetched 2026-12-23 (100 rows), not yet used in a test"
+    },
+    {
+      "key": "blender_duplicates",
+      "hf_id": "mano-wii/blender_duplicates",
+      "split": "train",
+      "rows": 100,
+      "fetch": true,
+      "license": "apache-2.0 (page header)",
+      "license_note": "The page header says Apache-2.0 but the card text points to a different license link, and the text comes from Blender's public issue tracker. Use only for internal testing until checked.",
+      "feature": "Knowledge Mesh: 'have we seen this problem before?' test (needs memory search switched on first)",
+      "status": "fetched 2026-12-23 (100 rows), not yet used in a test; license to re-check"
+    }
+  ],
+  "own_data": [
+    {
+      "key": "commitments_gold",
+      "file": "datasets/gold/commitments_gold.csv",
+      "license": "ours (hand-written for this project)",
+      "feature": "Commitments: finds promises, owners and deadline words, and does not invent decisions",
+      "status": "written, not yet run"
+    }
+  ],
+  "not_used": [
+    {"hf_id": "sentence-transformers/quora-duplicates-mining", "why": "No license shown on the dataset card; the data originally comes from Quora (a Kaggle competition)."},
+    {"hf_id": "edinburghcstr/ami", "why": "Meeting audio, very large. Possible later for the VoIP / speech-to-text test (CC BY 4.0 on its page)."},
+    {"hf_id": "huuuyeah/meetingbank", "why": "Non-commercial license when last seen; not re-checked."},
+    {"hf_id": "Tobi-Bueck/customer-support-tickets", "why": "Described as non-commercial by a third party; page not opened."},
+    {"hf_id": "autogluon/chronos_datasets", "why": "License is 'other' (differs per part); only needed for the forecasting test later."}
+  ]
+}

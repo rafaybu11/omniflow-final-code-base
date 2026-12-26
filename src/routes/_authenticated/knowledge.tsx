@@ -1,12 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useWorkspace } from "@/lib/use-workspace";
 import { askKnowledge, reindexKnowledge } from "@/lib/omniflow.functions";
 import { Shell, PageHead } from "@/components/omniflow/shell";
 import { toast } from "sonner";
 import { Search } from "lucide-react";
+import type { BlenderExample } from "@/lib/dataset-content";
 
 export const Route = createFileRoute("/_authenticated/knowledge")({
   head: () => ({
@@ -27,6 +28,23 @@ function KnowledgePage() {
   const { data, isLoading } = useWorkspace();
   const [question, setQuestion] = useState("");
   const [search, setSearch] = useState("");
+  const [blenderExamples, setBlenderExamples] = useState<BlenderExample[]>([]);
+  useEffect(() => {
+    fetch("/datasets/blender_duplicates.jsonl")
+      .then((response) => {
+        if (!response.ok) throw new Error("Could not load the Blender dataset");
+        return response.text();
+      })
+      .then((text) =>
+        setBlenderExamples(
+          text
+            .split(/\r?\n/)
+            .filter((line) => line.trim())
+            .map((line) => JSON.parse(line) as BlenderExample),
+        ),
+      )
+      .catch((error: Error) => toast.error(error.message));
+  }, []);
   const askFn = useServerFn(askKnowledge);
 
   const reindexFn = useServerFn(reindexKnowledge);
@@ -53,6 +71,30 @@ function KnowledgePage() {
         title="Knowledge Mesh"
         subtitle="Everything your organization has recorded, in order, with the promises and decisions pulled out of it."
       />
+
+      <div className="panel mb-6 p-5">
+        <h2 className="text-lg font-semibold">Duplicate-issue examples</h2>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Blender duplicate-detection samples from the included Knowledge Mesh dataset.
+        </p>
+        <div className="mt-4 grid gap-2 md:grid-cols-2">
+          {blenderExamples.slice(0, 6).map((example, index) => (
+            <button
+              key={index}
+              onClick={() => {
+                setQuestion(example.query.split("\n")[0] ?? "Find a similar issue");
+                setSearch(example.query.split("\n")[0] ?? "");
+              }}
+              className="rounded-md border border-border p-3 text-left hover:bg-accent"
+            >
+              <p className="line-clamp-3 text-sm">{example.query}</p>
+              <span className="mt-2 block text-xs text-muted-foreground">
+                {example.pos.length} similar · {example.neg.length} dissimilar
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
 
       <div className="panel mb-6 p-5">
         <h2 className="text-lg font-semibold">Ask the organizational memory</h2>

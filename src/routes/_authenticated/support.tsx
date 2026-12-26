@@ -7,6 +7,7 @@ import { addTicket, draftTicketReply, promoteToCommitment, setTicketStatus } fro
 import { Shell, PageHead } from "@/components/omniflow/shell";
 import { toast } from "sonner";
 import { LifeBuoy, Sparkles } from "lucide-react";
+import { bankingExamples, bitextExamples } from "@/lib/dataset-content";
 
 export const Route = createFileRoute("/_authenticated/support")({
   head: () => ({
@@ -39,6 +40,8 @@ function SupportPage() {
   const promoteFn = useServerFn(promoteToCommitment);
 
   const [showForm, setShowForm] = useState(false);
+  const [datasetSource, setDatasetSource] = useState<"banking77" | "bitext">("banking77");
+  const [datasetSearch, setDatasetSearch] = useState("");
   const [form, setForm] = useState({
     requester: "",
     channel: "email",
@@ -180,6 +183,86 @@ function SupportPage() {
           </div>
         </div>
       )}
+
+      <div className="panel mb-6 p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="font-semibold">Dataset examples</h2>
+            <p className="mt-1 text-xs text-muted-foreground">
+              Included project samples from Banking77 and Bitext. Use an example to prefill a support ticket.
+            </p>
+          </div>
+          <select
+            value={datasetSource}
+            onChange={(e) => setDatasetSource(e.target.value as "banking77" | "bitext")}
+            className="rounded-md border border-input bg-background px-3 py-2 text-sm"
+          >
+            <option value="banking77">Banking77</option>
+            <option value="bitext">Bitext support</option>
+          </select>
+        </div>
+        <input
+          value={datasetSearch}
+          onChange={(e) => setDatasetSearch(e.target.value)}
+          placeholder="Search dataset examples"
+          className="mt-3 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+        />
+        <div className="mt-3 grid gap-2 md:grid-cols-2">
+          {datasetSource === "banking77"
+            ? bankingExamples
+                .filter((example) =>
+                  (example.text + " " + example.intent).toLowerCase().includes(datasetSearch.toLowerCase()),
+                )
+                .slice(0, 8)
+                .map((example, index) => (
+                  <button
+                    key={`${example.label}-${index}`}
+                    onClick={() => {
+                      setShowForm(true);
+                      setForm({
+                        requester: "Dataset example",
+                        channel: "email",
+                        priority: "normal",
+                        subject: example.intent.replaceAll("_", " "),
+                        body: example.text,
+                        clientId: "",
+                      });
+                    }}
+                    className="rounded-md border border-border p-3 text-left hover:bg-accent"
+                  >
+                    <span className="text-xs text-primary">{example.intent}</span>
+                    <p className="mt-1 line-clamp-2 text-sm">{example.text}</p>
+                  </button>
+                ))
+            : bitextExamples
+                .filter((example) =>
+                  (example.instruction + " " + example.intent + " " + example.category)
+                    .toLowerCase()
+                    .includes(datasetSearch.toLowerCase()),
+                )
+                .slice(0, 8)
+                .map((example, index) => (
+                  <button
+                    key={`${example.intent}-${index}`}
+                    onClick={() => {
+                      setShowForm(true);
+                      setForm({
+                        requester: "Dataset example",
+                        channel: "email",
+                        priority: "normal",
+                        subject: example.intent.replaceAll("_", " "),
+                        body: example.instruction,
+                        clientId: "",
+                      });
+                    }}
+                    className="rounded-md border border-border p-3 text-left hover:bg-accent"
+                  >
+                    <span className="text-xs text-primary">{example.category} · {example.intent}</span>
+                    <p className="mt-1 line-clamp-2 text-sm">{example.instruction}</p>
+                  </button>
+                ))}
+        </div>
+      </div>
 
       {isLoading ? (
         <div className="text-sm text-muted-foreground">Opening the inbox…</div>

@@ -1,0 +1,13 @@
+{
+  "key": "banking77",
+  "source_page": "https://huggingface.co/datasets/PolyAI/banking77",
+  "config": "default",
+  "split": "test",
+  "rows_written": 100,
+  "rows_in_split": 3080,
+  "rows_with_cut_off_cells": 0,
+  "license_as_listed_in_manifest": "cc-by-4.0",
+  "license_note": "Creative Commons Attribution 4.0. Free to use, including commercially, but you must give credit.",
+  "fetched_at_utc": "2026-12-23T01:28:29+00:00",
+  "sha256": "84c610717fdc9b9de66c4e581a3e90ebdfa7e00738a53e11e3fe3439b558344b"
+}

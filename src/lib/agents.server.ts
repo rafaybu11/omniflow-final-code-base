@@ -304,7 +304,23 @@ async function supportAgent(ctx: Ctx) {
   let n = 0;
   const { writeSupportReply } = await nlp();
   for (const t of tickets) {
-    const r = await guard(() => writeSupportReply(ctx.db, ctx.orgId, ctx.key, t));
+    let r: Awaited<ReturnType<typeof writeSupportReply>>;
+    try {
+      r = await guard(() => writeSupportReply(ctx.db, ctx.orgId, ctx.key, t));
+    } catch (error) {
+      if (error instanceof AgentPause) throw error;
+      r = {
+        intent: "Support request",
+        customer_emotion: "neutral",
+        decision: "escalate",
+        reply:
+          "Support team: we could not validate an automated answer for this request. A member of our team will review it and follow up.",
+        internal_note: "AI structured reply failed validation; ticket escalated safely.",
+        confidence: 0,
+        used_sources: [],
+        sources: [],
+      };
+    }
     const status = r.decision === "resolve" ? "resolved" : r.decision === "escalate" ? "escalated" : "open";
     const note = `${r.internal_note} (intent: ${r.intent}; mood: ${r.customer_emotion}; confidence ${r.confidence}%${r.sources.length ? `; sources: ${r.sources.join(", ")}` : ""})`;
     n += await updateTracked(ctx, "support", "tickets", t, { ai_reply: r.reply.slice(0, 2500), status, resolution: note.slice(0, 500) }, r.decision, t.subject, note);

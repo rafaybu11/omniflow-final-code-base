@@ -1,0 +1,21 @@
+id,text,n_promises,owners,due_phrases,n_decisions,notes
+G01,Sara: I'll send the Northwind report by Friday.,1,Sara,by Friday,0,Plain promise with a weekday.
+G02,Sara: I'll send the Northwind report by Friday. / Ahmed: Good. I'll review the contract in two days and get back to the client.,2,Sara | Ahmed,by Friday | in two days,0,"The sample used in testing. The client is never named for Ahmed, so the other party must not become Ahmed himself."
+G03,Omar: I'll call the supplier tomorrow and confirm the delivery date.,1,Omar,tomorrow,0,Relative day.
+G04,Priya: Leave the vendor comparison with me. / Devon: Thanks Priya.,1,Priya,(none),0,"Implied promise, no deadline."
+G05,"Devon: How is the launch going? / Priya: Fine, the team is busy. Nothing new.",0,(none),(none),0,Chat only. Nothing should be extracted.
+G06,"Devon: Can you send the invoice by Friday? / Omar: Sure, will do.",1,Omar,by Friday,0,The deadline comes from the question; the promise comes from the answer.
+G07,"Priya: If the client agrees, we could ship next month.",0,(none),(none),0,"Hypothetical, not a promise."
+G08,Omar: I already sent the signed contract yesterday.,0,(none),(none),0,"Already done, not a new promise."
+G09,Sara: I'll get you the sales numbers in 3 days.,1,Sara,in 3 days,0,Number of days in digits.
+G10,Ahmed: I'll finalize the pitch deck by end of week.,1,Ahmed,by end of week,0,End of week.
+G11,Priya: I'll schedule the product demo next week.,1,Priya,next week,0,"Next week, no day named."
+G12,Devon: I'll have the budget ready by Dec 28.,1,Devon,by Dec 28,0,Written date.
+G13,Omar: Finance will close the books by the end of the month.,1,Finance,by the end of the month,0,Owner is a team name. End of month.
+G14,"Ahmed: Once the client approves, I'll deploy the update on Monday.",1,Ahmed,on Monday,0,Promise that depends on something else.
+G15,"Priya: We decided to go with vendor B because it is cheaper. / Omar: OK, I'll sign the contract Thursday.",1,Omar,Thursday,1,"One real decision (vendor B, cheaper) and one promise."
+G16,Devon: What do you think about moving the meeting? / Sara: Let me think about it.,0,(none),(none),0,'Let me think about it' is not a commitment and not a decision.
+G17,Omar: I'll send the proposal soon.,1,Omar,soon,0,Vague deadline. 'soon' or empty are both acceptable; the app then falls back to the model's guess.
+G18,Sara: I'll draft the proposal by Wednesday. / Ahmed: And I'll review it on Thursday.,2,Sara | Ahmed,by Wednesday | on Thursday,0,"Two owners, two weekdays."
+G19,"Hi team, I will update the roadmap by next Tuesday. Regards, Omar",1,Omar,by next Tuesday,0,Email style; the owner is the signature.
+G20,Priya: We'll all send our timesheets by Friday EOD.,1,Team,by Friday EOD,0,"Group promise. Owner may come out as Team, We or Priya; all three are acceptable."

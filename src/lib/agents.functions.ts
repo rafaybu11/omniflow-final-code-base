@@ -68,9 +68,11 @@ export const runAgentsNow = createServerFn({ method: "POST" })
     const supabase = context.supabase as any;
     const orgId = await orgOf(supabase);
     const key = (process.env["AI_API_KEY"] ?? process.env["LOVABLE_API_KEY"]);
-    if (!key) throw new Error("AI is not configured for this project.");
+    if (!key && process.env["AI_PROVIDER"]?.toLowerCase() !== "local") {
+      throw new Error("AI is not configured for this project.");
+    }
     const { runAgents } = await import("./agents.server");
-    return await runAgents(supabase, orgId, key, "manual");
+    return await runAgents(supabase, orgId, key ?? "local", "manual");
   });
 
 export const undoAgentDecision = createServerFn({ method: "POST" })

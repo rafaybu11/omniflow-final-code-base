@@ -1,0 +1,13 @@
+{
+  "key": "bitext_support",
+  "source_page": "https://huggingface.co/datasets/bitext/Bitext-customer-support-llm-chatbot-training-dataset",
+  "config": "default",
+  "split": "train",
+  "rows_written": 100,
+  "rows_in_split": 26872,
+  "rows_with_cut_off_cells": 0,
+  "license_as_listed_in_manifest": "cdla-sharing-1.0",
+  "license_note": "CDLA-Sharing 1.0. Use is allowed, with conditions if you share the data itself. The data is synthetic (generated), not real chats.",
+  "fetched_at_utc": "2026-12-23T01:28:30+00:00",
+  "sha256": "bb510ae5413d5e119d1e30668f01767f2d14cbd4960493e9e7fd5b3470ab0a97"
+}

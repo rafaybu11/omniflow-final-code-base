@@ -9,9 +9,10 @@ import {
   deleteCommitment,
   type Commitment,
 } from "@/lib/omniflow.functions";
-import { Shell, PageHead, riskTone, dueLabel } from "@/components/omniflow/shell";
+import { Shell, PageHead, riskTone, dueLabel, dueCalendarDistance } from "@/components/omniflow/shell";
 import { toast } from "sonner";
 import { Check, Link2, Trash2, X } from "lucide-react";
+import { commitmentExamples } from "@/lib/dataset-content";
 
 export const Route = createFileRoute("/_authenticated/commitments")({
   head: () => ({
@@ -35,9 +36,10 @@ function bucket(c: Commitment): Filter {
   if (c.status === "delivered") return "delivered";
   if (c.status === "broken") return "broken";
   if (!c.due_at) return "upcoming";
-  const diff = new Date(c.due_at).getTime() - Date.now();
-  if (diff < 0) return "overdue";
-  if (diff < 86400000) return "today";
+  const days = dueCalendarDistance(c.due_at);
+  if (days === null) return "upcoming";
+  if (days < 0) return "overdue";
+  if (days === 0) return "today";
   return "upcoming";
 }
 
@@ -58,13 +60,22 @@ function CommitmentsPage() {
   const ingest = useMutation({
     mutationFn: () => ingestFn({ data: { title: title.trim() || "Untitled capture", channel, content } }),
     onSuccess: (result) => {
-      toast.success(
-        `${result.extracted} promise${result.extracted === 1 ? "" : "s"} extracted` +
-          (result.duplicates ? ` · ${result.duplicates} already tracked` : "") +
-          (result.decisions ? ` · ${result.decisions} decision${result.decisions === 1 ? "" : "s"} remembered` : ""),
-      );
-      setContent("");
-      setTitle("");
+      const detail =
+        (result.duplicates ? ` · ${result.duplicates} already tracked` : "") +
+        (result.decisions ? ` · ${result.decisions} decision${result.decisions === 1 ? "" : "s"} remembered` : "");
+      if (result.extracted === 0) {
+        toast.warning(
+          result.duplicates
+            ? `No new promises extracted · ${result.duplicates} already tracked.${detail}`
+            : "No promises identified. The text was saved; review the wording or try a different example.",
+        );
+      } else {
+        toast.success(
+          `${result.extracted} promise${result.extracted === 1 ? "" : "s"} extracted${detail}`,
+        );
+        setContent("");
+        setTitle("");
+      }
       refresh();
     },
     onError: (e: Error) => toast.error(e.message),
@@ -98,6 +109,34 @@ function CommitmentsPage() {
         title="Commitments"
         subtitle="Paste a chat thread, meeting note or email. OmniFlow reads it, finds every promise, and starts tracking it."
       />
+
+      <div className="panel mb-6 p-5">
+        <h2 className="font-semibold">Commitments gold examples</h2>
+        <p className="mt-1 text-xs text-muted-foreground">
+          Hand-written answer-key examples from the included project dataset. Load one into the extractor.
+        </p>
+        <div className="mt-3 grid gap-2 md:grid-cols-2">
+          {commitmentExamples.slice(0, 8).map((example) => (
+            <button
+              key={example.id}
+              onClick={() => {
+                setTitle(`${example.id} · commitment sample`);
+                setChannel("slack");
+                setContent(example.text);
+              }}
+              className="rounded-md border border-border p-3 text-left hover:bg-accent"
+            >
+              <span className="text-xs text-primary">{example.id}</span>
+              <p className="mt-1 line-clamp-3 text-sm">{example.text}</p>
+              {example.owners !== "(none)" && (
+                <span className="mt-2 block text-xs text-muted-foreground">
+                  Owner: {example.owners || "not specified"}
+                </span>
+              )}
+            </button>
+          ))}
+        </div>
+      </div>
 
       <div className="panel mb-6 p-5">
         <div className="grid gap-3 sm:grid-cols-[1fr_180px]">

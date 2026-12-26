@@ -1,0 +1,13 @@
+{
+  "key": "blender_duplicates",
+  "source_page": "https://huggingface.co/datasets/mano-wii/blender_duplicates",
+  "config": "default",
+  "split": "train",
+  "rows_written": 100,
+  "rows_in_split": 3650,
+  "rows_with_cut_off_cells": 0,
+  "license_as_listed_in_manifest": "apache-2.0 (page header)",
+  "license_note": "The page header says Apache-2.0 but the card text points to a different license link, and the text comes from Blender's public issue tracker. Use only for internal testing until checked.",
+  "fetched_at_utc": "2026-12-23T01:28:33+00:00",
+  "sha256": "2f93c8939555014623d01aadf3119ddcf084694f730f7bad22abcb7998c3a24d"
+}
