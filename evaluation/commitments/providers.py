@@ -42,10 +42,17 @@ def gemini(prompt, text):
     key = os.getenv("GEMINI_API_KEY")
     if not key:
         return None, {"skipped": "GEMINI_API_KEY is not configured"}
-    model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
+    model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+    bearer = key.startswith(("ya29.", "1//"))
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    if not bearer:
+        url += f"?key={key}"
     payload = {"contents": [{"role": "user", "parts": [{"text": prompt + "\n\nMESSAGE:\n" + text}]}], "generationConfig": {"temperature": 0}}
-    status, body = post_json(url, payload)
+    headers = {"Authorization": f"Bearer {key}"} if bearer else {}
+    delay = float(os.getenv("EVALUATION_REQUEST_DELAY_SECONDS", "0") or "0")
+    if delay > 0:
+        time.sleep(delay)
+    status, body = post_json(url, payload, headers)
     content = "".join(part.get("text", "") for part in body.get("candidates", [{}])[0].get("content", {}).get("parts", []) )
     usage = body.get("usageMetadata", {})
     return content, {"model": model, "provider": "gemini", "prompt_tokens": usage.get("promptTokenCount"), "completion_tokens": usage.get("candidatesTokenCount")}

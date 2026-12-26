@@ -1,0 +1,999 @@
+{
+  "provider": "qwen",
+  "prompt_version": "v1",
+  "execution_date": "2026-12-26T22:53:06.185472+00:00",
+  "cases": [
+    {
+      "case_id": "G01",
+      "input": "Sara: I'll send the Northwind report by Friday.",
+      "expected_commitments": [
+        {
+          "owner": "Sara",
+          "promise": "send the Northwind report",
+          "due_phrase": "by Friday"
+        }
+      ],
+      "predicted_commitments": [
+        {
+          "owner": "Sara",
+          "promise": "send the Northwind report",
+          "due_phrase": "by Friday"
+        }
+      ],
+      "status": "completed",
+      "error": "",
+      "execution_time": 24.650823899999523,
+      "counts": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 1,
+        "owner_matches": 1,
+        "owner_mismatches": 0,
+        "missing_owners": 0,
+        "matches": [
+          {
+            "expected": {
+              "owner": "Sara",
+              "promise": "send the Northwind report",
+              "due_phrase": "by Friday"
+            },
+            "predicted": {
+              "owner": "Sara",
+              "promise": "send the Northwind report",
+              "due_phrase": "by Friday"
+            },
+            "promise_match": true,
+            "owner_match": true
+          }
+        ]
+      },
+      "provider_metadata": {
+        "model": "qwen3:4b-instruct",
+        "provider": "qwen",
+        "prompt_tokens": 218,
+        "completion_tokens": 25
+      }
+    },
+    {
+      "case_id": "G02",
+      "input": "Sara: I'll send the Northwind report by Friday. / Ahmed: Good. I'll review the contract in two days and get back to the client.",
+      "expected_commitments": [
+        {
+          "owner": "Sara",
+          "promise": "send the Northwind report",
+          "due_phrase": "by Friday"
+        },
+        {
+          "owner": "Ahmed",
+          "promise": "review the contract and get back to the client",
+          "due_phrase": "in two days"
+        }
+      ],
+      "predicted_commitments": [
+        {
+          "owner": "Sara",
+          "promise": "send Northwind report",
+          "due_phrase": "by Friday"
+        },
+        {
+          "owner": "Ahmed",
+          "promise": "review contract and get back to client",
+          "due_phrase": "in two days"
+        }
+      ],
+      "status": "completed",
+      "error": "",
+      "execution_time": 3.1211640000001353,
+      "counts": {
+        "true_positives": 2,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 2,
+        "owner_matches": 2,
+        "owner_mismatches": 0,
+        "missing_owners": 0,
+        "matches": [
+          {
+            "expected": {
+              "owner": "Sara",
+              "promise": "send the Northwind report",
+              "due_phrase": "by Friday"
+            },
+            "predicted": {
+              "owner": "Sara",
+              "promise": "send Northwind report",
+              "due_phrase": "by Friday"
+            },
+            "promise_match": true,
+            "owner_match": true
+          },
+          {
+            "expected": {
+              "owner": "Ahmed",
+              "promise": "review the contract and get back to the client",
+              "due_phrase": "in two days"
+            },
+            "predicted": {
+              "owner": "Ahmed",
+              "promise": "review contract and get back to client",
+              "due_phrase": "in two days"
+            },
+            "promise_match": true,
+            "owner_match": true
+          }
+        ]
+      },
+      "provider_metadata": {
+        "model": "qwen3:4b-instruct",
+        "provider": "qwen",
+        "prompt_tokens": 238,
+        "completion_tokens": 46
+      }
+    },
+    {
+      "case_id": "G03",
+      "input": "Omar: I'll call the supplier tomorrow and confirm the delivery date.",
+      "expected_commitments": [
+        {
+          "owner": "Omar",
+          "promise": "call the supplier and confirm the delivery date",
+          "due_phrase": "tomorrow"
+        }
+      ],
+      "predicted_commitments": [
+        {
+          "owner": "Omar",
+          "promise": "Confirm delivery date with supplier",
+          "due_phrase": "tomorrow"
+        }
+      ],
+      "status": "completed",
+      "error": "",
+      "execution_time": 2.711953400001221,
+      "counts": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 1,
+        "owner_matches": 1,
+        "owner_mismatches": 0,
+        "missing_owners": 0,
+        "matches": [
+          {
+            "expected": {
+              "owner": "Omar",
+              "promise": "call the supplier and confirm the delivery date",
+              "due_phrase": "tomorrow"
+            },
+            "predicted": {
+              "owner": "Omar",
+              "promise": "Confirm delivery date with supplier",
+              "due_phrase": "tomorrow"
+            },
+            "promise_match": true,
+            "owner_match": true
+          }
+        ]
+      },
+      "provider_metadata": {
+        "model": "qwen3:4b-instruct",
+        "provider": "qwen",
+        "prompt_tokens": 220,
+        "completion_tokens": 25
+      }
+    },
+    {
+      "case_id": "G04",
+      "input": "Priya: Leave the vendor comparison with me. / Devon: Thanks Priya.",
+      "expected_commitments": [
+        {
+          "owner": "Priya",
+          "promise": "Leave the vendor comparison with me",
+          "due_phrase": ""
+        }
+      ],
+      "predicted_commitments": [
+        {
+          "owner": "Priya",
+          "promise": "Complete vendor comparison",
+          "due_phrase": ""
+        }
+      ],
+      "status": "completed",
+      "error": "",
+      "execution_time": 2.611479399998643,
+      "counts": {
+        "true_positives": 0,
+        "false_positives": 1,
+        "false_negatives": 1,
+        "promise_matches": 0,
+        "owner_matches": 0,
+        "owner_mismatches": 0,
+        "missing_owners": 0,
+        "matches": [
+          {
+            "expected": {
+              "owner": "Priya",
+              "promise": "Leave the vendor comparison with me",
+              "due_phrase": ""
+            },
+            "predicted": null,
+            "promise_match": false,
+            "owner_match": false
+          }
+        ]
+      },
+      "provider_metadata": {
+        "model": "qwen3:4b-instruct",
+        "provider": "qwen",
+        "prompt_tokens": 222,
+        "completion_tokens": 21
+      }
+    },
+    {
+      "case_id": "G05",
+      "input": "Devon: How is the launch going? / Priya: Fine, the team is busy. Nothing new.",
+      "expected_commitments": [],
+      "predicted_commitments": [],
+      "status": "completed",
+      "error": "Primary Qwen request Top-level commitments must be a list; Gemini fallback succeeded.",
+      "execution_time": 4.436188499999844,
+      "counts": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 0,
+        "owner_matches": 0,
+        "owner_mismatches": 0,
+        "missing_owners": 0,
+        "matches": []
+      },
+      "provider_metadata": {
+        "model": "qwen3:4b-instruct",
+        "provider": "qwen",
+        "prompt_tokens": 228,
+        "completion_tokens": 13
+      },
+      "fallback": {
+        "status": "completed",
+        "metadata": {
+          "model": "gemini-3.5-flash-lite",
+          "provider": "gemini",
+          "prompt_tokens": 235,
+          "completion_tokens": 5
+        }
+      }
+    },
+    {
+      "case_id": "G06",
+      "input": "Devon: Can you send the invoice by Friday? / Omar: Sure, will do.",
+      "expected_commitments": [
+        {
+          "owner": "Omar",
+          "promise": "send the invoice",
+          "due_phrase": "by Friday"
+        }
+      ],
+      "predicted_commitments": [
+        {
+          "owner": "Omar",
+          "promise": "send the invoice",
+          "due_phrase": "by Friday"
+        }
+      ],
+      "status": "completed",
+      "error": "",
+      "execution_time": 2.6646467999999004,
+      "counts": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 1,
+        "owner_matches": 1,
+        "owner_mismatches": 0,
+        "missing_owners": 0,
+        "matches": [
+          {
+            "expected": {
+              "owner": "Omar",
+              "promise": "send the invoice",
+              "due_phrase": "by Friday"
+            },
+            "predicted": {
+              "owner": "Omar",
+              "promise": "send the invoice",
+              "due_phrase": "by Friday"
+            },
+            "promise_match": true,
+            "owner_match": true
+          }
+        ]
+      },
+      "provider_metadata": {
+        "model": "qwen3:4b-instruct",
+        "provider": "qwen",
+        "prompt_tokens": 224,
+        "completion_tokens": 23
+      }
+    },
+    {
+      "case_id": "G07",
+      "input": "Priya: If the client agrees, we could ship next month.",
+      "expected_commitments": [],
+      "predicted_commitments": [],
+      "status": "completed",
+      "error": "",
+      "execution_time": 2.339549200001784,
+      "counts": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 0,
+        "owner_matches": 0,
+        "owner_mismatches": 0,
+        "missing_owners": 0,
+        "matches": []
+      },
+      "provider_metadata": {
+        "model": "qwen3:4b-instruct",
+        "provider": "qwen",
+        "prompt_tokens": 219,
+        "completion_tokens": 6
+      }
+    },
+    {
+      "case_id": "G08",
+      "input": "Omar: I already sent the signed contract yesterday.",
+      "expected_commitments": [],
+      "predicted_commitments": [],
+      "status": "completed",
+      "error": "Primary Qwen request TimeoutError: timed out; Gemini fallback succeeded.",
+      "execution_time": 94.2453639000014,
+      "counts": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 0,
+        "owner_matches": 0,
+        "owner_mismatches": 0,
+        "missing_owners": 0,
+        "matches": []
+      },
+      "provider_metadata": {},
+      "fallback": {
+        "status": "completed",
+        "metadata": {
+          "model": "gemini-3.5-flash-lite",
+          "provider": "gemini",
+          "prompt_tokens": 223,
+          "completion_tokens": 5
+        }
+      }
+    },
+    {
+      "case_id": "G09",
+      "input": "Sara: I'll get you the sales numbers in 3 days.",
+      "expected_commitments": [
+        {
+          "owner": "Sara",
+          "promise": "get you the sales numbers",
+          "due_phrase": "in 3 days"
+        }
+      ],
+      "predicted_commitments": [
+        {
+          "owner": "Sara",
+          "promise": "Provide sales numbers",
+          "due_phrase": "in 3 days"
+        }
+      ],
+      "status": "completed",
+      "error": "",
+      "execution_time": 3.614361399999325,
+      "counts": {
+        "true_positives": 0,
+        "false_positives": 1,
+        "false_negatives": 1,
+        "promise_matches": 0,
+        "owner_matches": 0,
+        "owner_mismatches": 0,
+        "missing_owners": 0,
+        "matches": [
+          {
+            "expected": {
+              "owner": "Sara",
+              "promise": "get you the sales numbers",
+              "due_phrase": "in 3 days"
+            },
+            "predicted": null,
+            "promise_match": false,
+            "owner_match": false
+          }
+        ]
+      },
+      "provider_metadata": {
+        "model": "qwen3:4b-instruct",
+        "provider": "qwen",
+        "prompt_tokens": 220,
+        "completion_tokens": 25
+      }
+    },
+    {
+      "case_id": "G10",
+      "input": "Ahmed: I'll finalize the pitch deck by end of week.",
+      "expected_commitments": [
+        {
+          "owner": "Ahmed",
+          "promise": "finalize the pitch deck",
+          "due_phrase": "by end of week"
+        }
+      ],
+      "predicted_commitments": [
+        {
+          "owner": "Ahmed",
+          "promise": "finalize the pitch deck",
+          "due_phrase": "end of week"
+        }
+      ],
+      "status": "completed",
+      "error": "",
+      "execution_time": 2.6609967000003962,
+      "counts": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 1,
+        "owner_matches": 1,
+        "owner_mismatches": 0,
+        "missing_owners": 0,
+        "matches": [
+          {
+            "expected": {
+              "owner": "Ahmed",
+              "promise": "finalize the pitch deck",
+              "due_phrase": "by end of week"
+            },
+            "predicted": {
+              "owner": "Ahmed",
+              "promise": "finalize the pitch deck",
+              "due_phrase": "end of week"
+            },
+            "promise_match": true,
+            "owner_match": true
+          }
+        ]
+      },
+      "provider_metadata": {
+        "model": "qwen3:4b-instruct",
+        "provider": "qwen",
+        "prompt_tokens": 219,
+        "completion_tokens": 25
+      }
+    },
+    {
+      "case_id": "G11",
+      "input": "Priya: I'll schedule the product demo next week.",
+      "expected_commitments": [
+        {
+          "owner": "Priya",
+          "promise": "schedule the product demo",
+          "due_phrase": "next week"
+        }
+      ],
+      "predicted_commitments": [
+        {
+          "owner": "Priya",
+          "promise": "schedule the product demo",
+          "due_phrase": "next week"
+        }
+      ],
+      "status": "completed",
+      "error": "",
+      "execution_time": 2.6627875000012864,
+      "counts": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 1,
+        "owner_matches": 1,
+        "owner_mismatches": 0,
+        "missing_owners": 0,
+        "matches": [
+          {
+            "expected": {
+              "owner": "Priya",
+              "promise": "schedule the product demo",
+              "due_phrase": "next week"
+            },
+            "predicted": {
+              "owner": "Priya",
+              "promise": "schedule the product demo",
+              "due_phrase": "next week"
+            },
+            "promise_match": true,
+            "owner_match": true
+          }
+        ]
+      },
+      "provider_metadata": {
+        "model": "qwen3:4b-instruct",
+        "provider": "qwen",
+        "prompt_tokens": 217,
+        "completion_tokens": 24
+      }
+    },
+    {
+      "case_id": "G12",
+      "input": "Devon: I'll have the budget ready by Dec 28.",
+      "expected_commitments": [
+        {
+          "owner": "Devon",
+          "promise": "have the budget ready",
+          "due_phrase": "by Dec 28"
+        }
+      ],
+      "predicted_commitments": [
+        {
+          "owner": "Devon",
+          "promise": "have the budget ready",
+          "due_phrase": "by Dec 28"
+        }
+      ],
+      "status": "completed",
+      "error": "",
+      "execution_time": 2.6882323999998334,
+      "counts": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 1,
+        "owner_matches": 1,
+        "owner_mismatches": 0,
+        "missing_owners": 0,
+        "matches": [
+          {
+            "expected": {
+              "owner": "Devon",
+              "promise": "have the budget ready",
+              "due_phrase": "by Dec 28"
+            },
+            "predicted": {
+              "owner": "Devon",
+              "promise": "have the budget ready",
+              "due_phrase": "by Dec 28"
+            },
+            "promise_match": true,
+            "owner_match": true
+          }
+        ]
+      },
+      "provider_metadata": {
+        "model": "qwen3:4b-instruct",
+        "provider": "qwen",
+        "prompt_tokens": 220,
+        "completion_tokens": 27
+      }
+    },
+    {
+      "case_id": "G13",
+      "input": "Omar: Finance will close the books by the end of the month.",
+      "expected_commitments": [
+        {
+          "owner": "Finance",
+          "promise": "close the books",
+          "due_phrase": "by the end of the month"
+        }
+      ],
+      "predicted_commitments": [
+        {
+          "owner": "Omar",
+          "promise": "Finance will close the books",
+          "due_phrase": "by the end of the month"
+        }
+      ],
+      "status": "completed",
+      "error": "",
+      "execution_time": 2.7174741999988328,
+      "counts": {
+        "true_positives": 0,
+        "false_positives": 1,
+        "false_negatives": 1,
+        "promise_matches": 1,
+        "owner_matches": 0,
+        "owner_mismatches": 1,
+        "missing_owners": 0,
+        "matches": [
+          {
+            "expected": {
+              "owner": "Finance",
+              "promise": "close the books",
+              "due_phrase": "by the end of the month"
+            },
+            "predicted": {
+              "owner": "Omar",
+              "promise": "Finance will close the books",
+              "due_phrase": "by the end of the month"
+            },
+            "promise_match": true,
+            "owner_match": false
+          }
+        ]
+      },
+      "provider_metadata": {
+        "model": "qwen3:4b-instruct",
+        "provider": "qwen",
+        "prompt_tokens": 220,
+        "completion_tokens": 29
+      }
+    },
+    {
+      "case_id": "G14",
+      "input": "Ahmed: Once the client approves, I'll deploy the update on Monday.",
+      "expected_commitments": [
+        {
+          "owner": "Ahmed",
+          "promise": "Once the client approves, I'll deploy the update",
+          "due_phrase": "on Monday"
+        }
+      ],
+      "predicted_commitments": [
+        {
+          "owner": "Ahmed",
+          "promise": "deploy the update",
+          "due_phrase": "on Monday"
+        }
+      ],
+      "status": "completed",
+      "error": "",
+      "execution_time": 2.590554799997335,
+      "counts": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 1,
+        "owner_matches": 1,
+        "owner_mismatches": 0,
+        "missing_owners": 0,
+        "matches": [
+          {
+            "expected": {
+              "owner": "Ahmed",
+              "promise": "Once the client approves, I'll deploy the update",
+              "due_phrase": "on Monday"
+            },
+            "predicted": {
+              "owner": "Ahmed",
+              "promise": "deploy the update",
+              "due_phrase": "on Monday"
+            },
+            "promise_match": true,
+            "owner_match": true
+          }
+        ]
+      },
+      "provider_metadata": {
+        "model": "qwen3:4b-instruct",
+        "provider": "qwen",
+        "prompt_tokens": 221,
+        "completion_tokens": 23
+      }
+    },
+    {
+      "case_id": "G15",
+      "input": "Priya: We decided to go with vendor B because it is cheaper. / Omar: OK, I'll sign the contract Thursday.",
+      "expected_commitments": [
+        {
+          "owner": "Omar",
+          "promise": "sign the contract",
+          "due_phrase": "Thursday"
+        }
+      ],
+      "predicted_commitments": [
+        {
+          "owner": "Omar",
+          "promise": "Sign the contract",
+          "due_phrase": "Thursday"
+        }
+      ],
+      "status": "completed",
+      "error": "",
+      "execution_time": 2.670701700000791,
+      "counts": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 1,
+        "owner_matches": 1,
+        "owner_mismatches": 0,
+        "missing_owners": 0,
+        "matches": [
+          {
+            "expected": {
+              "owner": "Omar",
+              "promise": "sign the contract",
+              "due_phrase": "Thursday"
+            },
+            "predicted": {
+              "owner": "Omar",
+              "promise": "Sign the contract",
+              "due_phrase": "Thursday"
+            },
+            "promise_match": true,
+            "owner_match": true
+          }
+        ]
+      },
+      "provider_metadata": {
+        "model": "qwen3:4b-instruct",
+        "provider": "qwen",
+        "prompt_tokens": 232,
+        "completion_tokens": 22
+      }
+    },
+    {
+      "case_id": "G16",
+      "input": "Devon: What do you think about moving the meeting? / Sara: Let me think about it.",
+      "expected_commitments": [],
+      "predicted_commitments": [],
+      "status": "completed",
+      "error": "",
+      "execution_time": 2.33279229999971,
+      "counts": {
+        "true_positives": 0,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 0,
+        "owner_matches": 0,
+        "owner_mismatches": 0,
+        "missing_owners": 0,
+        "matches": []
+      },
+      "provider_metadata": {
+        "model": "qwen3:4b-instruct",
+        "provider": "qwen",
+        "prompt_tokens": 226,
+        "completion_tokens": 6
+      }
+    },
+    {
+      "case_id": "G17",
+      "input": "Omar: I'll send the proposal soon.",
+      "expected_commitments": [
+        {
+          "owner": "Omar",
+          "promise": "send the proposal",
+          "due_phrase": "soon"
+        }
+      ],
+      "predicted_commitments": [
+        {
+          "owner": "Omar",
+          "promise": "send the proposal",
+          "due_phrase": "soon"
+        }
+      ],
+      "status": "completed",
+      "error": "",
+      "execution_time": 2.6259036000010383,
+      "counts": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 1,
+        "owner_matches": 1,
+        "owner_mismatches": 0,
+        "missing_owners": 0,
+        "matches": [
+          {
+            "expected": {
+              "owner": "Omar",
+              "promise": "send the proposal",
+              "due_phrase": "soon"
+            },
+            "predicted": {
+              "owner": "Omar",
+              "promise": "send the proposal",
+              "due_phrase": "soon"
+            },
+            "promise_match": true,
+            "owner_match": true
+          }
+        ]
+      },
+      "provider_metadata": {
+        "model": "qwen3:4b-instruct",
+        "provider": "qwen",
+        "prompt_tokens": 215,
+        "completion_tokens": 22
+      }
+    },
+    {
+      "case_id": "G18",
+      "input": "Sara: I'll draft the proposal by Wednesday. / Ahmed: And I'll review it on Thursday.",
+      "expected_commitments": [
+        {
+          "owner": "Sara",
+          "promise": "draft the proposal",
+          "due_phrase": "by Wednesday"
+        },
+        {
+          "owner": "Ahmed",
+          "promise": "And I'll review it",
+          "due_phrase": "on Thursday"
+        }
+      ],
+      "predicted_commitments": [
+        {
+          "owner": "Sara",
+          "promise": "Draft the proposal",
+          "due_phrase": "by Wednesday"
+        },
+        {
+          "owner": "Ahmed",
+          "promise": "Review the proposal",
+          "due_phrase": "on Thursday"
+        }
+      ],
+      "status": "completed",
+      "error": "",
+      "execution_time": 3.0003402000002097,
+      "counts": {
+        "true_positives": 1,
+        "false_positives": 1,
+        "false_negatives": 1,
+        "promise_matches": 1,
+        "owner_matches": 1,
+        "owner_mismatches": 0,
+        "missing_owners": 0,
+        "matches": [
+          {
+            "expected": {
+              "owner": "Sara",
+              "promise": "draft the proposal",
+              "due_phrase": "by Wednesday"
+            },
+            "predicted": {
+              "owner": "Sara",
+              "promise": "Draft the proposal",
+              "due_phrase": "by Wednesday"
+            },
+            "promise_match": true,
+            "owner_match": true
+          },
+          {
+            "expected": {
+              "owner": "Ahmed",
+              "promise": "And I'll review it",
+              "due_phrase": "on Thursday"
+            },
+            "predicted": null,
+            "promise_match": false,
+            "owner_match": false
+          }
+        ]
+      },
+      "provider_metadata": {
+        "model": "qwen3:4b-instruct",
+        "provider": "qwen",
+        "prompt_tokens": 227,
+        "completion_tokens": 40
+      }
+    },
+    {
+      "case_id": "G19",
+      "input": "Hi team, I will update the roadmap by next Tuesday. Regards, Omar",
+      "expected_commitments": [
+        {
+          "owner": "Omar",
+          "promise": "update the roadmap",
+          "due_phrase": "by next Tuesday"
+        }
+      ],
+      "predicted_commitments": [
+        {
+          "owner": "Omar",
+          "promise": "Update the roadmap",
+          "due_phrase": "next Tuesday"
+        }
+      ],
+      "status": "completed",
+      "error": "",
+      "execution_time": 2.5941467999982706,
+      "counts": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 1,
+        "owner_matches": 1,
+        "owner_mismatches": 0,
+        "missing_owners": 0,
+        "matches": [
+          {
+            "expected": {
+              "owner": "Omar",
+              "promise": "update the roadmap",
+              "due_phrase": "by next Tuesday"
+            },
+            "predicted": {
+              "owner": "Omar",
+              "promise": "Update the roadmap",
+              "due_phrase": "next Tuesday"
+            },
+            "promise_match": true,
+            "owner_match": true
+          }
+        ]
+      },
+      "provider_metadata": {
+        "model": "qwen3:4b-instruct",
+        "provider": "qwen",
+        "prompt_tokens": 220,
+        "completion_tokens": 23
+      }
+    },
+    {
+      "case_id": "G20",
+      "input": "Priya: We'll all send our timesheets by Friday EOD.",
+      "expected_commitments": [
+        {
+          "owner": "Team",
+          "promise": "all send our timesheets",
+          "due_phrase": "by Friday EOD"
+        }
+      ],
+      "predicted_commitments": [
+        {
+          "owner": "Priya",
+          "promise": "Send timesheet",
+          "due_phrase": "Friday EOD"
+        }
+      ],
+      "status": "completed",
+      "error": "",
+      "execution_time": 2.6308704000002763,
+      "counts": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 1,
+        "owner_matches": 1,
+        "owner_mismatches": 0,
+        "missing_owners": 0,
+        "matches": [
+          {
+            "expected": {
+              "owner": "Team",
+              "promise": "all send our timesheets",
+              "due_phrase": "by Friday EOD"
+            },
+            "predicted": {
+              "owner": "Priya",
+              "promise": "Send timesheet",
+              "due_phrase": "Friday EOD"
+            },
+            "promise_match": true,
+            "owner_match": true
+          }
+        ]
+      },
+      "provider_metadata": {
+        "model": "qwen3:4b-instruct",
+        "provider": "qwen",
+        "prompt_tokens": 220,
+        "completion_tokens": 24
+      }
+    }
+  ],
+  "aggregate": {
+    "precision": 0.7777777777777778,
+    "recall": 0.7777777777777778,
+    "f1": 0.7777777777777778,
+    "owner_accuracy": 0.9333333333333333,
+    "average_response_time": 8.478516554999988,
+    "median_response_time": 2.6676742500003456,
+    "failed_requests": 0,
+    "invalid_outputs": 0,
+    "skipped": 0
+  }
+}

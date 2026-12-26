@@ -1,0 +1,2 @@
+provider,cases_completed,precision,recall,f1,owner_accuracy,average_response_time,median_response_time
+gemini,17,0.8666666666666667,0.9285714285714286,0.896551724137931,1.0,4.149786141176746,4.013546300000598

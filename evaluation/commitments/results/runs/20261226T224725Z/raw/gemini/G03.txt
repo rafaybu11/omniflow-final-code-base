@@ -1,0 +1,1 @@
+{"commitments":[{"owner":"Omar","promise":"call the supplier and confirm the delivery date","due_phrase":"tomorrow"}]}

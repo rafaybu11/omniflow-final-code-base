@@ -1,0 +1,21 @@
+case_id,input,status,execution_time,true_positives,false_positives,false_negatives,owner_matches,owner_mismatches,missing_owners,error
+G01,Sara: I'll send the Northwind report by Friday.,completed,24.650823899999523,1,0,0,1,0,0,
+G02,Sara: I'll send the Northwind report by Friday. / Ahmed: Good. I'll review the contract in two days and get back to the client.,completed,3.1211640000001353,2,0,0,2,0,0,
+G03,Omar: I'll call the supplier tomorrow and confirm the delivery date.,completed,2.711953400001221,1,0,0,1,0,0,
+G04,Priya: Leave the vendor comparison with me. / Devon: Thanks Priya.,completed,2.611479399998643,0,1,1,0,0,0,
+G05,"Devon: How is the launch going? / Priya: Fine, the team is busy. Nothing new.",completed,4.436188499999844,0,0,0,0,0,0,Primary Qwen request Top-level commitments must be a list; Gemini fallback succeeded.
+G06,"Devon: Can you send the invoice by Friday? / Omar: Sure, will do.",completed,2.6646467999999004,1,0,0,1,0,0,
+G07,"Priya: If the client agrees, we could ship next month.",completed,2.339549200001784,0,0,0,0,0,0,
+G08,Omar: I already sent the signed contract yesterday.,completed,94.2453639000014,0,0,0,0,0,0,Primary Qwen request TimeoutError: timed out; Gemini fallback succeeded.
+G09,Sara: I'll get you the sales numbers in 3 days.,completed,3.614361399999325,0,1,1,0,0,0,
+G10,Ahmed: I'll finalize the pitch deck by end of week.,completed,2.6609967000003962,1,0,0,1,0,0,
+G11,Priya: I'll schedule the product demo next week.,completed,2.6627875000012864,1,0,0,1,0,0,
+G12,Devon: I'll have the budget ready by Dec 28.,completed,2.6882323999998334,1,0,0,1,0,0,
+G13,Omar: Finance will close the books by the end of the month.,completed,2.7174741999988328,0,1,1,0,1,0,
+G14,"Ahmed: Once the client approves, I'll deploy the update on Monday.",completed,2.590554799997335,1,0,0,1,0,0,
+G15,"Priya: We decided to go with vendor B because it is cheaper. / Omar: OK, I'll sign the contract Thursday.",completed,2.670701700000791,1,0,0,1,0,0,
+G16,Devon: What do you think about moving the meeting? / Sara: Let me think about it.,completed,2.33279229999971,0,0,0,0,0,0,
+G17,Omar: I'll send the proposal soon.,completed,2.6259036000010383,1,0,0,1,0,0,
+G18,Sara: I'll draft the proposal by Wednesday. / Ahmed: And I'll review it on Thursday.,completed,3.0003402000002097,1,1,1,1,0,0,
+G19,"Hi team, I will update the roadmap by next Tuesday. Regards, Omar",completed,2.5941467999982706,1,0,0,1,0,0,
+G20,Priya: We'll all send our timesheets by Friday EOD.,completed,2.6308704000002763,1,0,0,1,0,0,

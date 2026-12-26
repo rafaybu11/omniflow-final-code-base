@@ -1,0 +1,30 @@
+{
+  "prompt_version": "v1",
+  "prompt_sha256": "4d43cdf3dc181d37293aca2b6e3bf456e483a53987dd40c4b93b6d0634171a95",
+  "providers": [
+    "gemini"
+  ],
+  "case_ids": [
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G06",
+    "G07",
+    "G08",
+    "G09",
+    "G10",
+    "G11",
+    "G12",
+    "G13",
+    "G14",
+    "G15",
+    "G16",
+    "G17",
+    "G18",
+    "G19",
+    "G20"
+  ],
+  "temperature": 0
+}

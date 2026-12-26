@@ -1,0 +1,198 @@
+{
+  "provider": "gemini",
+  "prompt_version": "v1",
+  "execution_date": "2026-12-26T22:50:00.172109+00:00",
+  "cases": [
+    {
+      "case_id": "G01",
+      "input": "Sara: I'll send the Northwind report by Friday.",
+      "expected_commitments": [
+        {
+          "owner": "Sara",
+          "promise": "send the Northwind report",
+          "due_phrase": "by Friday"
+        }
+      ],
+      "predicted_commitments": [
+        {
+          "owner": "Sara",
+          "promise": "Send the Northwind report",
+          "due_phrase": "by Friday"
+        }
+      ],
+      "status": "completed",
+      "error": "",
+      "execution_time": 6.443186900000001,
+      "counts": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 1,
+        "owner_matches": 1,
+        "owner_mismatches": 0,
+        "missing_owners": 0,
+        "matches": [
+          {
+            "expected": {
+              "owner": "Sara",
+              "promise": "send the Northwind report",
+              "due_phrase": "by Friday"
+            },
+            "predicted": {
+              "owner": "Sara",
+              "promise": "Send the Northwind report",
+              "due_phrase": "by Friday"
+            },
+            "promise_match": true,
+            "owner_match": true
+          }
+        ]
+      },
+      "provider_metadata": {
+        "model": "gemini-3.5-flash-lite",
+        "provider": "gemini",
+        "prompt_tokens": 226,
+        "completion_tokens": 24
+      }
+    },
+    {
+      "case_id": "G02",
+      "input": "Sara: I'll send the Northwind report by Friday. / Ahmed: Good. I'll review the contract in two days and get back to the client.",
+      "expected_commitments": [
+        {
+          "owner": "Sara",
+          "promise": "send the Northwind report",
+          "due_phrase": "by Friday"
+        },
+        {
+          "owner": "Ahmed",
+          "promise": "review the contract and get back to the client",
+          "due_phrase": "in two days"
+        }
+      ],
+      "predicted_commitments": [
+        {
+          "owner": "Sara",
+          "promise": "send the Northwind report",
+          "due_phrase": "by Friday"
+        },
+        {
+          "owner": "Ahmed",
+          "promise": "review the contract and get back to the client",
+          "due_phrase": "in two days"
+        }
+      ],
+      "status": "completed",
+      "error": "",
+      "execution_time": 6.800143399999797,
+      "counts": {
+        "true_positives": 2,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 2,
+        "owner_matches": 2,
+        "owner_mismatches": 0,
+        "missing_owners": 0,
+        "matches": [
+          {
+            "expected": {
+              "owner": "Sara",
+              "promise": "send the Northwind report",
+              "due_phrase": "by Friday"
+            },
+            "predicted": {
+              "owner": "Sara",
+              "promise": "send the Northwind report",
+              "due_phrase": "by Friday"
+            },
+            "promise_match": true,
+            "owner_match": true
+          },
+          {
+            "expected": {
+              "owner": "Ahmed",
+              "promise": "review the contract and get back to the client",
+              "due_phrase": "in two days"
+            },
+            "predicted": {
+              "owner": "Ahmed",
+              "promise": "review the contract and get back to the client",
+              "due_phrase": "in two days"
+            },
+            "promise_match": true,
+            "owner_match": true
+          }
+        ]
+      },
+      "provider_metadata": {
+        "model": "gemini-3.5-flash-lite",
+        "provider": "gemini",
+        "prompt_tokens": 247,
+        "completion_tokens": 48
+      }
+    },
+    {
+      "case_id": "G14",
+      "input": "Ahmed: Once the client approves, I'll deploy the update on Monday.",
+      "expected_commitments": [
+        {
+          "owner": "Ahmed",
+          "promise": "Once the client approves, I'll deploy the update",
+          "due_phrase": "on Monday"
+        }
+      ],
+      "predicted_commitments": [
+        {
+          "owner": "Ahmed",
+          "promise": "deploy the update",
+          "due_phrase": "Monday"
+        }
+      ],
+      "status": "completed",
+      "error": "",
+      "execution_time": 6.101006199998665,
+      "counts": {
+        "true_positives": 1,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "promise_matches": 1,
+        "owner_matches": 1,
+        "owner_mismatches": 0,
+        "missing_owners": 0,
+        "matches": [
+          {
+            "expected": {
+              "owner": "Ahmed",
+              "promise": "Once the client approves, I'll deploy the update",
+              "due_phrase": "on Monday"
+            },
+            "predicted": {
+              "owner": "Ahmed",
+              "promise": "deploy the update",
+              "due_phrase": "Monday"
+            },
+            "promise_match": true,
+            "owner_match": true
+          }
+        ]
+      },
+      "provider_metadata": {
+        "model": "gemini-3.5-flash-lite",
+        "provider": "gemini",
+        "prompt_tokens": 229,
+        "completion_tokens": 21
+      }
+    }
+  ],
+  "aggregate": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "owner_accuracy": 1.0,
+    "average_response_time": 6.448112166666154,
+    "median_response_time": 6.443186900000001,
+    "failed_requests": 0,
+    "invalid_outputs": 0,
+    "skipped": 0
+  }
+}

@@ -1,0 +1,4 @@
+case_id,input,status,execution_time,true_positives,false_positives,false_negatives,owner_matches,owner_mismatches,missing_owners,error
+G01,Sara: I'll send the Northwind report by Friday.,completed,6.443186900000001,1,0,0,1,0,0,
+G02,Sara: I'll send the Northwind report by Friday. / Ahmed: Good. I'll review the contract in two days and get back to the client.,completed,6.800143399999797,2,0,0,2,0,0,
+G14,"Ahmed: Once the client approves, I'll deploy the update on Monday.",completed,6.101006199998665,1,0,0,1,0,0,

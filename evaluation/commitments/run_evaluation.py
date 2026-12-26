@@ -20,6 +20,21 @@ PROMPT = (HERE / "config" / "prompt_v1.txt").read_text(encoding="utf-8")
 PROVIDER_FNS = {"qwen": providers.qwen, "claude": providers.claude, "gemini": providers.gemini, "compatible": providers.compatible}
 
 
+def load_project_env():
+    env_path = ROOT / ".env"
+    if not env_path.exists():
+        return
+    for raw in env_path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        name, value = line.split("=", 1)
+        name = name.strip()
+        value = value.strip().strip("\"'")
+        if name and name not in os.environ:
+            os.environ[name] = value
+
+
 def load_cases():
     with GOLD.open(newline="", encoding="utf-8-sig") as f:
         return list(csv.DictReader(f))
@@ -110,6 +125,7 @@ def run_provider(provider, cases, prompt, run_dir, timeout=90):
         raw = ""
         parsed = []
         metadata = {}
+        fallback = None
         try:
             raw, metadata = fn(prompt, row["text"])
             if metadata.get("skipped"):
@@ -126,6 +142,25 @@ def run_provider(provider, cases, prompt, run_dir, timeout=90):
             except ValueError as exc:
                 status = "invalid_output"
                 error = str(exc)
+        if provider == "qwen" and status in ("failed", "invalid_output"):
+            fallback_raw = ""
+            fallback_metadata = {}
+            try:
+                fallback_raw, fallback_metadata = providers.gemini(prompt, row["text"])
+                if fallback_metadata.get("skipped"):
+                    fallback = {"status": "skipped", "reason": fallback_metadata["skipped"]}
+                elif fallback_raw:
+                    fallback_parsed = parse_output(fallback_raw)
+                    parsed = fallback_parsed
+                    status = "completed"
+                    fallback = {"status": "completed", "metadata": fallback_metadata}
+                    error = f"Primary Qwen request {error or 'returned unusable output'}; Gemini fallback succeeded."
+                else:
+                    fallback = {"status": "failed", "reason": "Gemini returned no response", "metadata": fallback_metadata}
+            except Exception as exc:
+                fallback_metadata = {"fallback_error": f"{type(exc).__name__}: {exc}"}
+                fallback = {"status": "failed", "reason": str(exc), "metadata": fallback_metadata}
+            (raw_dir / f"{row['id']}.gemini-fallback.txt").write_text(fallback_raw if isinstance(fallback_raw, str) else "", encoding="utf-8")
         elapsed = time.monotonic() - started
         (raw_dir / f"{row['id']}.txt").write_text(raw if isinstance(raw, str) else "", encoding="utf-8")
         counts = {"true_positives": 0, "false_positives": 0, "false_negatives": 0, "promise_matches": 0, "owner_matches": 0, "owner_mismatches": 0, "missing_owners": 0}
@@ -143,6 +178,7 @@ def run_provider(provider, cases, prompt, run_dir, timeout=90):
             "execution_time": elapsed,
             "counts": counts,
             "provider_metadata": metadata,
+            **({"fallback": fallback} if fallback else {}),
         })
     result = {
         "provider": provider,
@@ -239,6 +275,7 @@ def write_combined_csv(path, results):
 
 
 def main():
+    load_project_env()
     parser = argparse.ArgumentParser()
     parser.add_argument("--providers", nargs="+", default=["qwen"], choices=list(PROVIDER_FNS))
     parser.add_argument("--cases", nargs="+")

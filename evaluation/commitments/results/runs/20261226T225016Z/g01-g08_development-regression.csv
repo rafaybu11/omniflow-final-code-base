@@ -1,0 +1,2 @@
+provider,cases_completed,precision,recall,f1,owner_accuracy,average_response_time,median_response_time
+qwen,8,0.8333333333333334,0.8333333333333334,0.8333333333333334,1.0,17.097646137500305,2.916558700000678

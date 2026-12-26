@@ -34,7 +34,7 @@ Environment:
 - `ANTHROPIC_API_KEY`
 - `ANTHROPIC_MODEL` (default `claude-sonnet-4-5`)
 - `GEMINI_API_KEY`
-- `GEMINI_MODEL` (default `gemini-2.5-flash`)
+- `GEMINI_MODEL` (default `gemini-3.5-flash-lite`)
 - `OPENAI_COMPATIBLE_BASE_URL`, `OPENAI_COMPATIBLE_API_KEY`, `OPENAI_COMPATIBLE_MODEL`
 
 Runs are timestamped under `results/runs/<timestamp>/` and are never overwritten.
@@ -47,3 +47,7 @@ combined Markdown/CSV comparisons are in the same run directory.
 
 Anthropic/Gemini are SKIPPED when credentials are absent. API keys are read only
 at process time and are never written to raw responses or reports.
+
+For Qwen runs, Gemini is used as a fallback only when a Qwen request fails or
+returns invalid required JSON. Fallback responses and status are recorded
+separately from the primary Qwen response.
